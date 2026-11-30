@@ -659,9 +659,11 @@ main {
             "intro intro"
             "pages main"
             "pages extra";
+        grid-template-rows: auto auto 1fr; /* sidebar overflow goes below Notes, not between cards */
     }
 
-    .home-pages {
+    .home-pages,
+    .home-extra {
         align-self: start;
     }
 
@@ -764,7 +766,7 @@ ul.media-grid {
     padding: 0;
     margin: calc(0.5 * var(--spacing-unit)) 0;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
     gap: var(--spacing-unit) calc(0.75 * var(--spacing-unit));
 
     li {
@@ -842,10 +844,10 @@ ul.media-grid.media-grid-compact {
     }
 }
 
-/* Grid only fits one column (phones, sidebar): one item per row, cover beside text.
-   Threshold = 2 × 150px cards + column gap (0.75rem ≈ 14.4px). */
+/* Narrow grid (phones): one item per row, cover beside text. */
 @container media-grid (width < 315px) {
     ul.media-grid:not(.media-grid-compact) li {
+        grid-column: 1 / -1;
         flex-direction: row;
         align-items: flex-start;
         gap: calc(0.75 * var(--spacing-unit));
@@ -860,6 +862,7 @@ ul.media-grid.media-grid-compact {
 @media screen and (min-width: 1200px) {
     .home-pages ul.media-grid {
         grid-template-columns: minmax(0, 1fr);
+        row-gap: 0;
 
         li {
             flex-direction: row;

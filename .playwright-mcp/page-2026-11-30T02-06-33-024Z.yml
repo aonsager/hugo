@@ -1,0 +1,231 @@
+- generic [active] [ref=f1e1]:
+  - banner [ref=f1e2]:
+    - generic [ref=f1e4]:
+      - link "Invisible Parade" [ref=f1e9] [cursor=pointer]:
+        - /url: /
+      - button "Open search" [ref=f1e10] [cursor=pointer]:
+        - generic [ref=f1e14]: Press /
+      - button "Toggle theme" [ref=f1e15] [cursor=pointer]
+  - main [ref=f1e24]:
+    - generic [ref=f1e26]:
+      - generic [ref=f1e27]:
+        - paragraph [ref=f1e28]: Hello, and welcome to my website. Web development is one of my favorite hobbies, and becoming a proficient writer is one of my greatest ambitions. This is a space for me to practice the two.
+        - paragraph [ref=f1e29]: In addition to being a blog, this is a freeform space for me to build – and hopefully grow – a personal knowledge-base.
+      - generic [ref=f1e30]:
+        - generic [ref=f1e31]:
+          - generic [ref=f1e32]: Posts Performative thinking about a topic
+          - link "All posts →" [ref=f1e34] [cursor=pointer]:
+            - /url: /posts
+          - list [ref=f1e35]:
+            - listitem [ref=f1e36]:
+              - link "Analyzing home energy usage with AI" [ref=f1e38] [cursor=pointer]:
+                - /url: /posts/home-energy/
+              - generic [ref=f1e39]: 2026-08-31
+            - listitem [ref=f1e40]:
+              - link "Learning Mahjong with AI help" [ref=f1e42] [cursor=pointer]:
+                - /url: /posts/learning-mahjong/
+              - generic [ref=f1e43]: 2026-08-19
+            - listitem [ref=f1e44]:
+              - link "An email address for humans" [ref=f1e46] [cursor=pointer]:
+                - /url: /posts/email-for-humans/
+              - generic [ref=f1e47]: 2026-08-06
+            - listitem [ref=f1e48]:
+              - link "Physical writing envy" [ref=f1e50] [cursor=pointer]:
+                - /url: /posts/physical-writing-envy/
+              - generic [ref=f1e51]: 2026-07-24
+            - listitem [ref=f1e52]:
+              - link "Task Paralysis & AI" [ref=f1e54] [cursor=pointer]:
+                - /url: /posts/task-paralysis-ai/
+              - generic [ref=f1e55]: 2026-05-13
+        - generic [ref=f1e56]:
+          - generic [ref=f1e57]: Journal Freeform thoughts from my life
+          - link "All entries →" [ref=f1e59] [cursor=pointer]:
+            - /url: /journal
+          - list [ref=f1e60]:
+            - listitem [ref=f1e61]:
+              - link "A lovely, local day" [ref=f1e63] [cursor=pointer]:
+                - /url: /journal/20261026/
+              - generic [ref=f1e64]: 2026-10-26
+            - listitem [ref=f1e65]:
+              - link "Pets, and hobbies shared with dad friends" [ref=f1e67] [cursor=pointer]:
+                - /url: /journal/20260819/
+              - generic [ref=f1e68]: 2026-08-19
+            - listitem [ref=f1e69]:
+              - link "Escaping a swimming plateau" [ref=f1e71] [cursor=pointer]:
+                - /url: /journal/20260715/
+              - generic [ref=f1e72]: 2026-07-15
+            - listitem [ref=f1e73]:
+              - link "Building and tinkering" [ref=f1e75] [cursor=pointer]:
+                - /url: /journal/20260615/
+              - generic [ref=f1e76]: 2026-06-15
+            - listitem [ref=f1e77]:
+              - link "New hobby and new friends" [ref=f1e79] [cursor=pointer]:
+                - /url: /journal/20260601/
+              - generic [ref=f1e80]: 2026-06-01
+        - generic [ref=f1e81]:
+          - generic [ref=f1e82]: Links Things I saw and liked
+          - link "All links →" [ref=f1e84] [cursor=pointer]:
+            - /url: /links
+          - list [ref=f1e85]:
+            - listitem [ref=f1e86]:
+              - link "When the wind blows West" [ref=f1e88] [cursor=pointer]:
+                - /url: /links/when-the-wind-blows-west/
+              - generic [ref=f1e89]: 2026-11-25
+            - listitem [ref=f1e90]:
+              - link "Meltype" [ref=f1e92] [cursor=pointer]:
+                - /url: /links/yksr-meltmeltype/
+              - generic [ref=f1e93]: 2026-10-07
+            - listitem [ref=f1e94]:
+              - link "A Day in the Life of Siri AI" [ref=f1e96] [cursor=pointer]:
+                - /url: /links/a-day-in-the-life-of-siri-ai/
+              - generic [ref=f1e97]: 2026-09-30
+            - listitem [ref=f1e98]:
+              - link "Riichi Mahjong Strategy Books" [ref=f1e100] [cursor=pointer]:
+                - /url: /links/riichi-mahjong-strategy-books/
+              - generic [ref=f1e101]: 2026-08-31
+            - listitem [ref=f1e102]:
+              - 'link "Harper: Privacy-First Offline Grammar Checker" [ref=f1e104] [cursor=pointer]':
+                - /url: /links/harper/
+              - generic [ref=f1e105]: 2026-08-04
+      - complementary [ref=f1e106]:
+        - generic [ref=f1e107]:
+          - generic [ref=f1e108]: Pages Assorted info
+          - list [ref=f1e109]:
+            - listitem [ref=f1e110]:
+              - link "/about" [ref=f1e112] [cursor=pointer]:
+                - /url: /about
+              - generic [ref=f1e113]: More about me and this site
+            - listitem [ref=f1e114]:
+              - link "/colophon" [ref=f1e116] [cursor=pointer]:
+                - /url: /colophon
+              - generic [ref=f1e117]: How I build this site
+            - listitem [ref=f1e118]:
+              - link "/contact" [ref=f1e120] [cursor=pointer]:
+                - /url: /contact
+              - generic [ref=f1e121]: How to reach me
+            - listitem [ref=f1e122]:
+              - link "/feeds" [ref=f1e124] [cursor=pointer]:
+                - /url: /feeds
+              - generic [ref=f1e125]: Follow updates via RSS
+            - listitem [ref=f1e126]:
+              - link "/media" [ref=f1e128] [cursor=pointer]:
+                - /url: /media
+              - generic [ref=f1e129]: Things I have enjoyed
+            - listitem [ref=f1e130]:
+              - link "/future" [ref=f1e132] [cursor=pointer]:
+                - /url: /future
+              - generic [ref=f1e133]: What I look forward to
+            - listitem [ref=f1e134]:
+              - link "/now" [ref=f1e136] [cursor=pointer]:
+                - /url: /now
+              - generic [ref=f1e137]: What I am doing now
+            - listitem [ref=f1e138]:
+              - link "/past" [ref=f1e140] [cursor=pointer]:
+                - /url: /past
+              - generic [ref=f1e141]: How things went
+            - listitem [ref=f1e142]:
+              - link "/projects" [ref=f1e144] [cursor=pointer]:
+                - /url: /projects
+              - generic [ref=f1e145]: Fun things I have made
+        - generic [ref=f1e146]:
+          - generic [ref=f1e147]:
+            - text: Micro
+            - generic [ref=f1e148]:
+              - text: My
+              - deletion [ref=f1e149]: tweets
+              - text: toots
+          - link "All posts →" [ref=f1e151] [cursor=pointer]:
+            - /url: /micro
+          - generic [ref=f1e152]:
+            - paragraph [ref=f1e154]: Just hit platinum on God of War Ragnarok 😁
+            - paragraph [ref=f1e155]:
+              - link [ref=f1e156] [cursor=pointer]:
+                - /url: /micro/01m8c567bas8rhmfh81a20mvb0/
+                - time [ref=f1e157]: 2026-11-26
+        - generic [ref=f1e158]:
+          - generic [ref=f1e159]: Media Currently enjoying
+          - link "History →" [ref=f1e161] [cursor=pointer]:
+            - /url: /media
+          - list [ref=f1e162]:
+            - listitem [ref=f1e163]:
+              - generic [ref=f1e164]:
+                - link [ref=f1e165] [cursor=pointer]:
+                  - /url: /media/%E7%8D%A3%E3%81%AE%E5%A5%8F%E8%80%85-3-%E6%8E%A2%E6%B1%82%E7%B7%A8/
+                - generic [ref=f1e166]: Book
+              - generic [ref=f1e167]:
+                - link "獣の奏者 3 探求編" [ref=f1e169] [cursor=pointer]:
+                  - /url: /media/%E7%8D%A3%E3%81%AE%E5%A5%8F%E8%80%85-3-%E6%8E%A2%E6%B1%82%E7%B7%A8/
+                - generic [ref=f1e170]:
+                  - text: Logged
+                  - time [ref=f1e171]: 2026-11-01
+            - listitem [ref=f1e172]:
+              - generic [ref=f1e173]:
+                - link [ref=f1e174] [cursor=pointer]:
+                  - /url: /media/star-wars-galactic-racer/
+                - generic [ref=f1e175]: Game
+              - generic [ref=f1e176]:
+                - link "Star Wars Galactic Racer" [ref=f1e178] [cursor=pointer]:
+                  - /url: /media/star-wars-galactic-racer/
+                - generic [ref=f1e179]:
+                  - text: Logged
+                  - time [ref=f1e180]: 2026-11-28
+            - listitem [ref=f1e181]:
+              - generic [ref=f1e182]:
+                - link [ref=f1e183] [cursor=pointer]:
+                  - /url: /media/mahjong-soul/
+                - generic [ref=f1e184]: Game
+              - generic [ref=f1e185]:
+                - link "Mahjong Soul" [ref=f1e187] [cursor=pointer]:
+                  - /url: /media/mahjong-soul/
+                - generic [ref=f1e188]:
+                  - text: Logged
+                  - time [ref=f1e189]: 2026-08-01
+                - generic "3/5" [ref=f1e190]: ★★★☆☆
+            - listitem [ref=f1e191]:
+              - generic [ref=f1e192]:
+                - link [ref=f1e193] [cursor=pointer]:
+                  - /url: /media/%E3%81%82%E3%81%84%E3%81%AE%E9%87%8C-season-3/
+                - generic [ref=f1e194]: TV
+              - generic [ref=f1e195]:
+                - link "あいの里 Season 3" [ref=f1e197] [cursor=pointer]:
+                  - /url: /media/%E3%81%82%E3%81%84%E3%81%AE%E9%87%8C-season-3/
+                - generic [ref=f1e198]:
+                  - text: Logged
+                  - time [ref=f1e199]: 2026-11-10
+      - generic [ref=f1e200]:
+        - generic [ref=f1e201]: Notes Digital garden
+        - link "All notes →" [ref=f1e203] [cursor=pointer]:
+          - /url: /notes
+        - list [ref=f1e204]:
+          - listitem [ref=f1e205]:
+            - link "Mahjong shapes cheatsheet" [ref=f1e207] [cursor=pointer]:
+              - /url: /notes/mahjong-shapes/
+            - generic [ref=f1e208]: 2026-11-24
+          - listitem [ref=f1e209]:
+            - link "Mahjong scoring notes" [ref=f1e211] [cursor=pointer]:
+              - /url: /notes/mahjong-scoring/
+            - generic [ref=f1e212]: 2026-10-13
+          - listitem [ref=f1e213]:
+            - link "Mahjong strategy notes" [ref=f1e215] [cursor=pointer]:
+              - /url: /notes/mahjong-strategy/
+            - generic [ref=f1e216]: 2026-08-20
+          - listitem [ref=f1e217]:
+            - link "What happens to ash from burning trash?" [ref=f1e219] [cursor=pointer]:
+              - /url: /notes/trash-ash/
+            - generic [ref=f1e220]: 2026-08-18
+          - listitem [ref=f1e221]:
+            - link "Swimming" [ref=f1e223] [cursor=pointer]:
+              - /url: /notes/swimming/
+            - generic [ref=f1e224]: 2026-05-28
+  - contentinfo [ref=f1e225]:
+    - list [ref=f1e227]:
+      - listitem [ref=f1e228]: by Alex Onsager
+      - listitem [ref=f1e229]:
+        - link [ref=f1e230] [cursor=pointer]:
+          - /url: https://gts.invisibleparade.com/@alex
+      - listitem [ref=f1e234]:
+        - link [ref=f1e235] [cursor=pointer]:
+          - /url: mailto:alex.onsager@gmail.com
+      - listitem [ref=f1e239]:
+        - link [ref=f1e240] [cursor=pointer]:
+          - /url: /feeds
