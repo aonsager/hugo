@@ -1,0 +1,23 @@
+{{ define "main" }}
+    {{- $label := partial "category-label.html" .Data.Term }}
+    {{- $groupName := index hugo.Data.category_groups $label.group | default $label.group }}
+    <p class="meta"><a href="{{ .Parent.RelPermalink }}#category-{{ $label.group }}">← {{ $groupName }}</a></p>
+    <h1>{{ $label.name }}</h1>
+    <table class="archive-list">
+        {{ $myDate := "" }}
+        {{ range .Pages.ByDate.Reverse }}
+            {{ $currentYear := .Date | time.Format "2006" }}
+            {{ $dateShort := .Date | time.Format "Jan 02" }}
+            {{ if ne $myDate $currentYear }}
+                </table>
+                <h2>{{ $currentYear }}</h2>
+                <table class="archive-list">
+                {{ $myDate = $currentYear }}
+            {{ end }}
+            <tr>
+                <td class="date-text">{{ $dateShort }}</td>
+                <td><a href="{{ .RelPermalink }}">{{ .Title }}</a></td>
+            </tr>
+        {{ end }}
+    </table>
+{{ end }}

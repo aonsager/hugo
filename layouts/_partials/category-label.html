@@ -1,0 +1,11 @@
+{{- /*
+Splits a category key like "1.2-web-development-and-tools" into parts.
+
+@context {string} . The category key.
+@returns {map} id ("1.2"), group ("1"), name ("Web Development and Tools").
+*/ -}}
+{{- $key := . -}}
+{{- $id := replaceRE `^([0-9][0-9.]*?)-.*$` "$1" $key -}}
+{{- $group := replaceRE `^([0-9]+).*$` "$1" $key -}}
+{{- $name := replace (replaceRE `^[0-9][0-9.]*-` "" $key) "-" " " | title | replaceRE `\bAi\b` "AI" -}}
+{{- return (dict "id" $id "group" $group "name" $name) -}}

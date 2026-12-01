@@ -1,0 +1,34 @@
+{{ define "main" }}
+    <h1>{{ .Title }}</h1>
+
+    <p>This is a listing of all of the categories I use to organize posts. You can probably get to most substantial pages from this listing, but I do want to come up with a better presentation some day.</p>
+
+    {{- /* Bucket subcategories by leading integer ("1.2-…" → "1"). */ -}}
+    {{- $groups := dict -}}
+    {{- range .Data.Terms.Alphabetical -}}
+        {{- $label := partial "category-label.html" .Name -}}
+        {{- $entry := dict "label" $label "term" . -}}
+        {{- $groups = merge $groups (dict $label.group ((index $groups $label.group | default slice) | append $entry)) -}}
+    {{- end -}}
+
+    <div class="browse-groups">
+        {{- range $group, $entries := $groups }}
+        {{- $total := 0 }}
+        {{- range $entries }}{{ $total = add $total .term.Count }}{{ end }}
+        <section class="browse-group" id="category-{{ $group }}">
+            <h3>
+                <span>{{ index hugo.Data.category_groups $group | default $group }}</span>
+                <span class="meta">{{ $total }}</span>
+            </h3>
+            <ul class="section-ul">
+                {{- range $entries }}
+                <li>
+                    <a href="{{ .term.Page.RelPermalink }}">{{ .label.name }}</a>
+                    <span class="meta">{{ .term.Count }}</span>
+                </li>
+                {{- end }}
+            </ul>
+        </section>
+        {{- end }}
+    </div>
+{{ end }}

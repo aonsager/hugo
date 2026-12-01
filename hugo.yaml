@@ -39,3 +39,17 @@ contentDir: "content-processed"
 frontmatter:
   # Media items have no `date`; use logged (or legacy started).
   date: [date, logged, started, publishDate, lastmod]
+# `category` front matter (e.g. "1.2-web-development-and-tools") is a taxonomy,
+# served at /browse/ (all categories) and /browse/<category>/ (its pages).
+taxonomies:
+  tag: tags
+  category: category
+permalinks:
+  taxonomy:
+    category: /browse/
+  term:
+    category: /browse/:slug/
+cascade:
+  - target:
+      path: /category
+    title: Browse

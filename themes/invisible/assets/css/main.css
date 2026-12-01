@@ -694,6 +694,50 @@ table.archive-list {
     }
 }
 
+/* Browse (/browse/): one section per major category, listing its subcategories with page counts */
+.browse-groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 30ch), 1fr));
+    column-gap: calc(3 * var(--spacing-unit));
+    row-gap: calc(2 * var(--spacing-unit));
+}
+
+/* Same width as the home page when there's room: three sections per row */
+@media screen and (min-width: 1200px) {
+    body:has(.browse-groups) .inner-content {
+        max-width: calc(var(--home-sidebar-width) + 2 * var(--spacing-unit) + var(--content-width));
+    }
+}
+
+.browse-group {
+    h3, li {
+        display: flex;
+        align-items: baseline;
+        gap: calc(0.5 * var(--spacing-unit));
+    }
+
+    h3 {
+        border-bottom: 1px dashed var(--color-ink-soft);
+        padding-bottom: calc(0.5 * var(--spacing-unit));
+    }
+
+    .category-id {
+        color: var(--color-ink-soft);
+        font-family: var(--mono-font-family);
+        font-weight: 400;
+    }
+
+    .meta {
+        margin-left: auto;
+        font-family: var(--base-font-family);
+        font-weight: var(--base-font-weight);
+    }
+
+    ul {
+        margin: 0;
+    }
+}
+
 /* Media: medium colors, covers, grids, item page */
 .media-book { --media-color: var(--color-orange); }
 .media-film { --media-color: var(--color-purple); }
