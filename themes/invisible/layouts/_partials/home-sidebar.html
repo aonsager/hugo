@@ -1,0 +1,102 @@
+{{- /* Home page sidebar: Pages, Micro, Media cards. */ -}}
+<aside class="home-pages">
+    <div class="home-card">
+        <div class="card-header">
+            <span class="card-title">Pages</span>
+            <span class="meta">Assorted info</span>
+        </div>
+        <ul class="section-ul">
+            <li>
+                <div><a href="/about">/about</a></div>
+                <div style="flex-grow:1;"></div>
+                <div class="meta">More about me and this site</div>
+            </li>
+            <li>
+                <div><a href="/colophon">/colophon</a></div>
+                <div style="flex-grow:1;"></div>
+                <div class="meta">How I build this site</div>
+            </li>
+            <li>
+                <div><a href="/contact">/contact</a></div>
+                <div style="flex-grow:1;"></div>
+                <div class="meta">How to reach me</div>
+            </li>
+            <li>
+                <div><a href="/feeds">/feeds</a></div>
+                <div style="flex-grow:1;"></div>
+                <div class="meta">Follow updates via RSS</div>
+            </li>
+            <li>
+                <div><a href="/future">/future</a></div>
+                <div style="flex-grow:1;"></div>
+                <div class="meta">What I look forward to</div>
+            </li>
+            <li>
+                <div><a href="/now">/now</a></div>
+                <div style="flex-grow:1;"></div>
+                <div class="meta">What I am doing now</div>
+            </li>
+            <li>
+                <div><a href="/past">/past</a></div>
+                <div style="flex-grow:1;"></div>
+                <div class="meta">How things went</div>
+            </li>
+            <li>
+                <div><a href="/projects">/projects</a></div>
+                <div style="flex-grow:1;"></div>
+                <div class="meta">Fun things I have made</div>
+            </li>
+        </ul>
+    </div>
+
+    <div class="home-card">
+        <div class="card-header">
+            <span class="card-title">Hubs</span>
+            <span class="meta">Collections of pages</span>
+        </div>
+        <ul class="section-ul">
+            <li>
+                <div><a href="/posts">/posts</a></div>
+                <div style="flex-grow:1;"></div>
+                <div class="meta">Structured thoughts</div>
+            </li>
+            <li>
+                <div><a href="/journal">/journal</a></div>
+                <div style="flex-grow:1;"></div>
+                <div class="meta">My daily life</div>
+            </li>
+            <li>
+                <div><a href="/notes">/notes</a></div>
+                <div style="flex-grow:1;"></div>
+                <div class="meta">Digital garden</div>
+            </li>
+            <li>
+                <div><a href="/browse">/browse</a></div>
+                <div style="flex-grow:1;"></div>
+                <div class="meta">By category</div>
+            </li>
+        </ul>
+    </div>
+
+    <div class="home-card">
+        <div class="card-header">
+            <span class="card-title">Micro</span>
+            <span class="meta">My <del>tweets</del> toots</span>
+        </div>
+        <div class="card-footer">
+            <a href="/micro">All posts →</a>
+        </div>
+        {{ partial "latest-micro.html" . }}
+    </div>
+
+    <div class="home-card">
+        <div class="card-header">
+            <span class="card-title">Media</span>
+            <span class="meta">Currently enjoying</span>
+        </div>
+        <div class="card-footer">
+            <a href="/media">History →</a>
+        </div>
+        {{ partial "media-current.html" . }}
+    </div>
+</aside>

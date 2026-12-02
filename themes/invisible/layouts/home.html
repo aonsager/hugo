@@ -1,132 +1,40 @@
+{{- /* Home page: intro, a feed of the most recent pages across sections, and the sidebar cards. */ -}}
 {{ define "main" }}
 <div class="home-layout">
     <header class="home-intro">
         {{ partial "custom-content" . }}
     </header>
 
-    <div class="home-main">
-        <div class="home-card">
-            <div class="card-header">
-                <span class="card-title">Posts</span>
-                <span class="meta">Performative thinking about a topic</span>
-            </div>
-            <div class="card-footer">
-                <a href="/posts">All posts →</a>
-            </div>
-            <ul class="section-ul">{{ partial "recent-pages.html" (dict "section" "posts" "count" 5) }}</ul>
-        </div>
-
-        <div class="home-card">
-            <div class="card-header">
-                <span class="card-title">Journal</span>
-                <span class="meta">Freeform thoughts from my life</span>
-            </div>
-            <div class="card-footer">
-                <a href="/journal">All entries →</a>
-            </div>
-            <ul class="section-ul">{{ partial "recent-pages.html" (dict "section" "journal" "count" 5) }}</ul>
-        </div>
-        
-        <div class="home-card">
-            <div class="card-header">
-                <span class="card-title">Links</span>
-                <span class="meta">Things I saw and liked</span>
-            </div>
-            <div class="card-footer">
-                <a href="/links">All links →</a>
-            </div>
-            <ul class="section-ul">{{ partial "recent-pages.html" (dict "section" "links" "count" 5) }}</ul>
-        </div>
-    
+    <div class="home-main home-feed">
+        {{- /* Same entry layout as the links section (layouts/links/section.html). */ -}}
+        {{- $sections := slice "posts" "journal" "links" "notes" -}}
+        {{- $pages := where site.RegularPages "Section" "in" $sections }}
+        <ul class="section-ul">
+            {{- range first 6 $pages.ByDate.Reverse }}
+            {{- $page := . }}
+            {{- $snippet := partial "snippet.html" . }}
+            <li class="border-top">
+                <div class="feed-head">
+                    <h3>
+                        {{- with .Params.link }}
+                        <a href="{{ . }}">{{ $page.Title }}</a>&nbsp;
+                        <span class="meta">({{ partial "funcs/tld.html" . }})</span>
+                        {{- else }}
+                        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+                        {{- end }}
+                    </h3>
+                    <a class="feed-section mono" href="{{ .FirstSection.RelPermalink }}">{{ .Section | singularize | title }}</a>
+                </div>
+                <div class="feed-snippet">{{ $snippet.content }}</div>
+                {{- if $snippet.truncated }}
+                <p class="feed-more"><a href="{{ .RelPermalink }}">Read more →</a></p>
+                {{- end }}
+                {{ partial "date-link.html" . }}
+            </li>
+            {{- end }}
+        </ul>
     </div>
 
-    <aside class="home-pages">
-        <div class="home-card">
-            <div class="card-header">
-                <span class="card-title">Pages</span>
-                <span class="meta">Assorted info</span>
-            </div>
-            <ul class="section-ul">
-                <li>
-                    <div><a href="/about">/about</a></div>
-                    <div style="flex-grow:1;"></div>
-                    <div class="meta">More about me and this site</div>
-                </li>
-                <li>
-                    <div><a href="/colophon">/colophon</a></div>
-                    <div style="flex-grow:1;"></div>
-                    <div class="meta">How I build this site</div>
-                </li>
-                <li>
-                    <div><a href="/contact">/contact</a></div>
-                    <div style="flex-grow:1;"></div>
-                    <div class="meta">How to reach me</div>
-                </li>
-                <li>
-                    <div><a href="/feeds">/feeds</a></div>
-                    <div style="flex-grow:1;"></div>
-                    <div class="meta">Follow updates via RSS</div>
-                </li>
-                <li>
-                    <div><a href="/media">/media</a></div>
-                    <div style="flex-grow:1;"></div>
-                    <div class="meta">Things I have enjoyed</div>
-                </li>
-                <li>
-                    <div><a href="/future">/future</a></div>
-                    <div style="flex-grow:1;"></div>
-                    <div class="meta">What I look forward to</div>
-                </li>
-                <li>
-                    <div><a href="/now">/now</a></div>
-                    <div style="flex-grow:1;"></div>
-                    <div class="meta">What I am doing now</div>
-                </li>
-                <li>
-                    <div><a href="/past">/past</a></div>
-                    <div style="flex-grow:1;"></div>
-                    <div class="meta">How things went</div>
-                </li>
-                <li>
-                    <div><a href="/projects">/projects</a></div>
-                    <div style="flex-grow:1;"></div>
-                    <div class="meta">Fun things I have made</div>
-                </li>
-            </ul>
-        </div>
-
-        <div class="home-card">
-            <div class="card-header">
-                <span class="card-title">Micro</span>
-                <span class="meta">My <del>tweets</del> toots</span>
-            </div>
-            <div class="card-footer">
-                <a href="/micro">All posts →</a>
-            </div>
-            {{ partial "latest-micro.html" . }}
-        </div>
-
-        <div class="home-card">
-            <div class="card-header">
-                <span class="card-title">Media</span>
-                <span class="meta">Currently enjoying</span>
-            </div>
-            <div class="card-footer">
-                <a href="/media">History →</a>
-            </div>
-            {{ partial "media-current.html" . }}
-        </div>
-    </aside>
-
-    <div class="home-card home-extra">
-        <div class="card-header">
-            <span class="card-title">Notes</span>
-            <span class="meta">Digital garden</span>
-        </div>
-        <div class="card-footer">
-            <a href="/notes">All notes →</a>
-        </div>
-        <ul class="section-ul">{{ partial "recent-pages.html" (dict "section" "notes" "count" 5) }}</ul>
-    </div>
+    {{ partial "home-sidebar.html" . }}
 </div>
 {{ end }}

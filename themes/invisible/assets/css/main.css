@@ -206,7 +206,7 @@ blockquote {
 li {
     margin: calc(0.5 * var(--spacing-unit)) 0;
     
-    a { text-decoration: none;}
+    /*a { text-decoration: none;}*/
 }
 
 .mono {
@@ -587,8 +587,7 @@ main {
     grid-template-areas:
         "intro"
         "main"
-        "pages"
-        "extra";
+        "pages";
     column-gap: calc(2 * var(--spacing-unit));
 }
 
@@ -602,7 +601,49 @@ main {
 
 .home-main  { grid-area: main;  min-width: 0; }
 .home-pages { grid-area: pages; min-width: 0; }
-.home-extra { grid-area: extra; }
+
+/* Home feed: recent pages in the links-section layout, with a snippet of each article */
+.home-feed {
+    ul.section-ul {
+        margin: 0;
+    }
+
+    .foot-meta {
+        margin-top: var(--spacing-unit);
+        font-size: 0.9rem;
+    }
+
+    /* Title on the left, section label on the right, sharing a baseline */
+    .feed-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: var(--spacing-unit);
+    }
+
+    .feed-section {
+        flex-shrink: 0;
+        color: var(--color-ink-soft);
+        /*text-decoration: none;*/
+
+        &:hover {
+            color: var(--color-primary-soft);
+        }
+    }
+}
+
+.feed-snippet {
+    line-height: 1.6rem;
+
+    > :first-child { margin-top: 0; }
+    > :last-child { margin-bottom: 0; }
+
+    /* Headings inside a snippet sit below the card's own title */
+    h1, h2, h3, h4, h5, h6 {
+        font-size: 1.1rem;
+        line-height: 1.6rem;
+    }
+}
 
 /* Narrow: thumbnail beside the text. Wide (sidebar): stacked, see media query below. */
 .micro-latest {
@@ -638,7 +679,7 @@ main {
 
         a {
             color: var(--color-ink);
-            text-decoration: none;
+            /*text-decoration: none;*/
 
             &:hover {
                 color: var(--color-primary-soft);
@@ -657,13 +698,10 @@ main {
         grid-template-columns: var(--home-sidebar-width) minmax(0, 1fr);
         grid-template-areas:
             "intro intro"
-            "pages main"
-            "pages extra";
-        grid-template-rows: auto auto 1fr; /* sidebar overflow goes below Notes, not between cards */
+            "pages main";
     }
 
-    .home-pages,
-    .home-extra {
+    .home-pages {
         align-self: start;
     }
 
@@ -859,7 +897,7 @@ ul.media-grid {
     }
 
     a {
-        text-decoration: none;
+        /*text-decoration: none;*/
     }
 }
 
@@ -955,11 +993,12 @@ hr {
 }
 
 h3 a {
-    text-decoration: none;
+    /*text-decoration: none;*/
 }
 
 h3 .meta {
     font-size: 1rem;
+    font-weight: normal;
 }
 
 .post-flair {
@@ -1062,6 +1101,77 @@ img.list-image {
     flex-shrink: 0;
     width: 150px;
     margin: 0 1em 0 0;
+}
+
+/* Mahjong tiles: `tile` (inline) and `hand` (block) shortcodes */
+.mj {
+    --mj-w: 1.1em;
+    --mj-h: calc(var(--mj-w) * 4 / 3);
+    display: inline-flex;
+    align-items: flex-end;
+    vertical-align: middle;
+    /* Keep the tile's lower edge inside the line box */
+    padding-bottom: 0.1em;
+    margin: -0.2em 0.1em;
+}
+
+.mj-hand {
+    display: block;
+    margin: var(--spacing-unit) 0;
+    padding: 0;
+    /* Lets tiles size against the available width */
+    container-type: inline-size;
+}
+
+.mj-row {
+    --mj-w: min(2em, 100cqi / var(--mj-n));
+    --mj-h: calc(var(--mj-w) * 4 / 3);
+    display: flex;
+    align-items: flex-end;
+    padding-bottom: calc(var(--mj-w) * 0.1);
+}
+
+.mj-t {
+    flex: none;
+    width: var(--mj-w);
+    height: var(--mj-h);
+    /* Matches the corner radius drawn in the SVGs */
+    border-radius: 12% / 9%;
+    /* Tile thickness */
+    box-shadow: 0 calc(var(--mj-w) * 0.09) 0 light-dark(#b3a895, #8f8473);
+
+    img {
+        display: block;
+        width: var(--mj-w);
+        height: var(--mj-h);
+        max-width: none;
+        margin: 0;
+    }
+}
+
+.mj-side {
+    width: var(--mj-h);
+    height: var(--mj-w);
+    border-radius: 9% / 12%;
+
+    img {
+        transform-origin: 0 0;
+        transform: rotate(-90deg) translateX(-100%);
+    }
+}
+
+.mj-stack {
+    display: flex;
+    flex-direction: column;
+    flex: none;
+}
+
+.mj-gap {
+    flex: none;
+    width: calc(var(--mj-w) * 0.5);
+    /* Holds a space so the notation still reads in text-only contexts */
+    overflow: hidden;
+    white-space: pre;
 }
 
 .gallery {

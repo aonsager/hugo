@@ -1,0 +1,51 @@
+{{- /*
+Returns the opening of a page, rendered to HTML, plus whether the page has more.
+
+Hugo's own .Summary only cuts at the end of a paragraph, so a page made of
+headings and lists comes back almost whole. This works on the Markdown instead:
+it takes leading blocks until ~60 words, and stops at the first heading that
+follows body text. A manual <!--more--> divider wins over both.
+
+@context {page} .
+@returns {dict} content (HTML), truncated (bool)
+
+@example: {{ $snippet := partial "snippet.html" . }}{{ $snippet.content }}
+*/ -}}
+{{- $budget := 60 -}}
+{{- $raw := replace .RawContent "\r\n" "\n" | strings.TrimSpace -}}
+{{- $picked := slice -}}
+{{- $truncated := false -}}
+
+{{- if strings.Contains $raw "<!--more-->" -}}
+  {{- $parts := split $raw "<!--more-->" -}}
+  {{- $picked = slice (index $parts 0) -}}
+  {{- $truncated = ne (strings.TrimSpace (delimit (after 1 $parts) "")) "" -}}
+{{- else -}}
+  {{- $words := 0 -}}
+  {{- $hasBody := false -}}
+  {{- $inFence := false -}}
+  {{- $full := false -}}
+  {{- range split $raw "\n\n" -}}
+    {{- $block := strings.Trim . "\n" -}}
+    {{- if not (strings.TrimSpace $block) -}}{{- continue -}}{{- end -}}
+    {{- $isHeading := and (not $inFence) (findRE `^#{1,6}\s` $block) -}}
+    {{- if or $full (and $isHeading $hasBody) -}}
+      {{- $truncated = true -}}
+      {{- break -}}
+    {{- end -}}
+    {{- $picked = $picked | append $block -}}
+    {{- if not $isHeading -}}{{- $hasBody = true -}}{{- end -}}
+    {{- /* A code fence can contain blank lines: never cut inside one. */ -}}
+    {{- if eq (mod (len (findRE "(?m)^\\s*(```|~~~)" $block)) 2) 1 -}}{{- $inFence = not $inFence -}}{{- end -}}
+    {{- /* Japanese has no spaces to count words by: two characters ≈ one word. */ -}}
+    {{- $cjk := len (findRE `[\p{Han}\p{Hiragana}\p{Katakana}]` $block) -}}
+    {{- $words = add $words (countwords $block) (div $cjk 2) -}}
+    {{- if and (ge $words $budget) (not $inFence) -}}{{- $full = true -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* Footnote definitions sit at the end of the page, so their markers would render as literal text. */ -}}
+{{- $md := delimit $picked "\n\n" | replaceRE `\[\^[^\]]+\]` "" -}}
+{{- $html := .RenderString (dict "display" "block") $md -}}
+{{- $html = partial "content-wikilinks" (dict "Content" $html "Page" .) -}}
+{{- return (dict "content" $html "truncated" $truncated) -}}

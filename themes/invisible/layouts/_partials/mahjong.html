@@ -1,0 +1,84 @@
+{{- /*
+  Renders mahjong tiles. Used by the `tile` (inline) and `hand` (block) shortcodes.
+
+  Notation (standard mpsz):
+    123m 456p 789s   suits: digits followed by m (man), p (pin), s (sou)
+    1234567z         honors: 東 南 西 北 白 發 中
+    0m 0p 0s         red fives
+    x                face-down tile
+    (space)          gap, e.g. before the tsumo tile or between melds
+    -                after a tile: that tile is sideways (called tile)     1-23m  77-7z
+    =                after a tile: two sideways tiles stacked (added kan)  5=55m
+
+  Context: dict "notation" string "hand" bool "page" Page
+*/ -}}
+{{- $in := trim .notation " " -}}
+{{- $where := .page.File | default .page.RelPermalink -}}
+{{- if not $in -}}{{- errorf "mahjong: empty notation (%s)" $where -}}{{- end -}}
+{{- $alts := dict "1z" "東" "2z" "南" "3z" "西" "4z" "北" "5z" "白" "6z" "發" "7z" "中" "back" "x" -}}
+{{- $items := slice -}}
+{{- /* Digits wait in $buf until their suit letter arrives. */ -}}
+{{- $buf := slice -}}
+{{- range split (print $in " ") "" -}}
+  {{- $c := . -}}
+  {{- if in "0123456789" $c -}}
+    {{- $buf = $buf | append (dict "d" $c "mod" "") -}}
+  {{- else if in "-=" $c -}}
+    {{- $mod := cond (eq $c "=") "stack" "side" -}}
+    {{- if $buf -}}
+      {{- $n := sub (len $buf) 1 -}}
+      {{- $buf = first $n $buf | append (merge (index $buf $n) (dict "mod" $mod)) -}}
+    {{- else if and $items (ne (index (last 1 $items) 0).id "gap") -}}
+      {{- $n := sub (len $items) 1 -}}
+      {{- $items = first $n $items | append (merge (index $items $n) (dict "mod" $mod)) -}}
+    {{- else -}}
+      {{- errorf "mahjong: %q must follow a tile in %q (%s)" $c $in $where -}}
+    {{- end -}}
+  {{- else if and $buf (in "mpsz" $c) -}}
+    {{- range $buf -}}
+      {{- $items = $items | append (dict "id" (print .d $c) "mod" .mod) -}}
+    {{- end -}}
+    {{- $buf = slice -}}
+  {{- else if and (not $buf) (eq $c "x") -}}
+    {{- $items = $items | append (dict "id" "back" "mod" "") -}}
+  {{- else if eq $c " " -}}
+    {{- range first 1 $buf -}}{{- errorf "mahjong: tile %q has no suit in %q (%s)" .d $in $where -}}{{- end -}}
+    {{- $buf = slice -}}
+    {{- if and $items (ne (index (last 1 $items) 0).id "gap") -}}
+      {{- $items = $items | append (dict "id" "gap" "mod" "") -}}
+    {{- end -}}
+  {{- else -}}
+    {{- errorf "mahjong: unexpected %q in %q (%s)" $c $in $where -}}
+  {{- end -}}
+{{- end -}}
+{{- /* The trailing space added above leaves a trailing gap; drop it. */ -}}
+{{- $items = first (sub (len $items) 1) $items -}}
+
+{{- /* Width in tile-widths, so a hand can shrink to fit narrow screens. */ -}}
+{{- $units := 0.0 -}}
+{{- range $items -}}
+  {{- $units = add $units (cond (eq .id "gap") 0.5 (cond (eq .mod "") 1.0 1.34)) -}}
+{{- end -}}
+
+{{- $label := replaceRE `\s+` " " $in -}}
+<span class="mj{{ if .hand }} mj-hand{{ end }}" role="img" aria-label="{{ $label }}"{{ if .hand }} {{ printf `style="--mj-n:%.2f"` $units | safeHTMLAttr }}{{ end }}>
+  {{- if .hand }}<span class="mj-row">{{ end -}}
+  {{- range $items -}}
+    {{- if eq .id "gap" -}}
+      <span class="mj-gap"> </span>
+    {{- else -}}
+      {{- $res := resources.Get (printf "mahjong/%s.svg" .id) -}}
+      {{- if not $res -}}{{- errorf "mahjong: no such tile %q in %q (%s)" .id $in $where -}}{{- end -}}
+      {{- if not hugo.IsDevelopment -}}{{- $res = $res | fingerprint -}}{{- end -}}
+      {{- $side := ne .mod "" -}}
+      {{- $img := printf `<span class="mj-t%s"><img src="%s" alt="%s" width="24" height="32" loading="lazy" decoding="async"></span>` (cond $side " mj-side" "") $res.RelPermalink (index $alts .id | default .id) | safeHTML -}}
+      {{- if eq .mod "stack" -}}
+        <span class="mj-stack">{{ $img }}{{ $img }}</span>
+      {{- else -}}
+        {{- $img -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if .hand }}</span>{{ end -}}
+</span>
+{{- /**/ -}}
