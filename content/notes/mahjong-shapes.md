@@ -21,7 +21,7 @@ metaRSS: false
 
 ### 3-1-1
 
-Example: 22234p = 22p 234p
+Example: {{< tile "22234p" >}} = {{< tile "22p 234p" >}}
 
 ### 2-1-1-1
 

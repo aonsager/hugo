@@ -997,7 +997,7 @@ h3 a {
 }
 
 h3 .meta {
-    font-size: 1rem;
+    font-size: 0.8rem;
     font-weight: normal;
 }
 
@@ -1172,6 +1172,8 @@ img.list-image {
     /* Holds a space so the notation still reads in text-only contexts */
     overflow: hidden;
     white-space: pre;
+    /* Stops the space's line box from making the row taller than the tiles */
+    line-height: 0;
 }
 
 .gallery {
