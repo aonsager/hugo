@@ -15,6 +15,7 @@ tags:
   - landfill
   - trash
 metaRSS: false
+lastmod: 2026-08-18 11:42:40 +09:00
 ---
 I was talking with my son about how garbage trucks take our trash away to be burned, and he asked me what happens to the ash that is left over (another garbage trucks picks it up and takes it away?).
 

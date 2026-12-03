@@ -17,6 +17,7 @@ tags:
   - ripgrep
   - bug-fix
 metaRSS: false
+lastmod: 2026-03-09 12:07:23 +09:00
 ---
 Enable sandboxing in Claude Code! It seems counterintuitive, but having sandboxing enabled actually makes things go faster, because the stricter guardrails allows it to skip requesting permissions for commands that work within them.
 

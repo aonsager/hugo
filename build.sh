@@ -18,12 +18,16 @@ rmdir content/pages
 echo "Step 3: Renaming index.md files to _index.md..."
 find content -name "index.md" -execdir mv {} _index.md \;
 
-# Step 4: Pre-build processing (images, page bundles, etc.)
-echo "Step 4: Running pre-build image processing..."
+# Step 4: Stamp lastmod on notes from vault mtimes (lost in CI, so baked into front matter)
+echo "Step 4: Stamping lastmod on notes..."
+python3 stamp_lastmod.py
+
+# Step 5: Pre-build processing (images, page bundles, etc.)
+echo "Step 5: Running pre-build image processing..."
 python3 prebuild.py
 
-# Step 5: Build Hugo (from /content-processed/)
-echo "Step 5: Building Hugo site..."
+# Step 6: Build Hugo (from /content-processed/)
+echo "Step 6: Building Hugo site..."
 hugo --contentDir content-processed
 
 echo "Build complete!"

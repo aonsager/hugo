@@ -13,6 +13,7 @@ tags:
   - exercise
   - fitness
 metaRSS: false
+lastmod: 2026-08-04 10:00:51 +09:00
 ---
 I got a swim membership in May 2026, hopefully I will maintain the habit. This is a running log of my thoughts and progress.
 

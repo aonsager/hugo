@@ -15,6 +15,7 @@ tags:
   - notes
   - tactics
 metaRSS: false
+lastmod: 2026-11-18 11:03:44 +09:00
 ---
 
 This is my collection of notes about overall strategy.

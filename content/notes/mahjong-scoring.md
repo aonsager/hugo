@@ -13,6 +13,7 @@ tags:
   - scoring
   - games
 metaRSS: false
+lastmod: 2026-10-13 15:22:00 +09:00
 ---
 Instead of using the full scoring table with fu values, it's generally easier to memorize a small set of scores and lean when to deviate from it. The main factors that determine your score are:
 

@@ -1,6 +1,6 @@
 ---
 category: 3.2-puzzles-and-strategy-games
-title: Mahjong shapes cheatsheet
+title: 麻雀　多面待ち
 date: 2026-11-24 10:21:00 +09:00
 colors:
   - "#008c00"
@@ -16,10 +16,11 @@ tags:
   - strategy
   - mahjong
 metaRSS: false
+lastmod: 2026-12-03 10:49:11 +09:00
 ---
-## 4-tiles looking for 5th
+## 4枚待ち
 
-These are trying to become a head and a mentsu.
+1メンツ+1雀頭になろうとしている。
 ### 2-1-1: {{< tile "2234p" >}} (亜リャンメン)
 	待ち: {{< tile "2p 5p" >}} (リャンメン)
 
@@ -30,9 +31,9 @@ These are trying to become a head and a mentsu.
 
 &nbsp;
 
-## 5-tiles looking for 6th
+## 5枚待ち
 
-These are trying to become 2 mentsu.
+2メンツになろうとしている。
 
 ### 3-2: {{< tile "22233p" >}}
 	待ち:  {{< tile "3p" >}} (単騎)
@@ -59,9 +60,9 @@ These are trying to become 2 mentsu.
 
 &nbsp;
 
-## 7-tiles looking for 8th
+## 7枚待ち
 
-These are trying to become a head and 2 mentsu.
+1雀頭+2メンツになろうとしている。
 
 ### ① 1-1-1-1-1-z-z: {{< tile "23456p44z" >}} (5連形+トイツ)
 	待ち: {{< tile "1p 4p 7p" >}} (三面)
@@ -83,7 +84,7 @@ These are trying to become a head and 2 mentsu.
 
 &nbsp;
 
-### ⑤ 1-3-1-1-1: {{< tile "2333456p" >}} (5連形の1つ内側がアンコ)
+### ⑤ 1-3-1-1-1: {{< tile "2333456p" >}} (1+アンコ+シュンツ)
 	待ち: {{< tile "1p 2p 4p 7p" >}} (3面{{< tile "147p" >}} & 単騎{{< tile "2p" >}})
 
 &nbsp;
@@ -158,26 +159,32 @@ These are trying to become a head and 2 mentsu.
 
 &nbsp;
 
-## 9-tile completed shapes (3 toitsu)
+## 9枚の完成形
 
 ### 1-3-3-2 (並び暗刻に2個・1個)
 
-Example: 233344455p = 234p 345p 345p
+{{< tile "233344455p" >}} = {{< tile "234p 345p 345p" >}}
 
-### 1-2-3-2-1 (Pyramid)
+&nbsp;
 
-Example: 233444556p = 234p 345p 456p
+### 1-2-3-2-1 (ピラミッド)
 
-# Multiple suji wait
+{{< tile "233444556p" >}} = {{< tile "234p 345p 456p" >}}
 
-Most of the time, your wait is confined to just one suji.
-But there are times when your wait spans multiple suji, but there are certain criteria to enable this.
+&nbsp;
 
-1. Your shape contains a head
-	1. e.g. There are either 4, 7, or 10 tiles
-2. There is a triplet in your shape
+## 複数のスジを跨ぐ待ち
 
-### Example: 3456667p
+ほとんどの場合、待ちは一つのスジに限定される。  
+複数のスジを跨ぐには条件がある：
 
-34567p 66p is waiting for 258p
-But 345p 666p 7p is waiting for 7p
+1. 形に雀頭が含まれている
+	- つまり合計の枚数が4か7か10である
+2. 形にアンコが含まれている
+
+例: {{< tile "3456667p" >}}
+
+{{< tile "34567p 66p" >}} は {{< tile "258p" >}} を受け入れる。
+でも {{< tile "345p 666p 7p" >}} とすると {{< tile "7p" >}} の受け入れもある。
+
+アンコとして使うか、雀頭として使うかのパターンの違いから生まれる。
